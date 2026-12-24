@@ -1,6 +1,6 @@
 [project]
 name = "wyoming-pocket-tts"
-version = "1.4.11"
+version = "1.4.12"
 description = "Wyoming protocol server for Kyutai Pocket TTS with voice cloning"
 readme = "README.md"
 license = "MIT"
@@ -22,6 +22,9 @@ classifiers = [
 dependencies = [
     "wyoming>=1.10.2",
     "pocket-tts>=4.0.1",
+    # Pin tokenizers below 1.0: 1.0.0 removed Tokenizer.get_vocab_size(), which
+    # pocket-tts 4.0.1 calls when loading the model (upstream issue #46).
+    "tokenizers>=0.21,<1.0.0",
     "numpy>=1.24.0",
     # Not imported by this project directly, but pocket_tts.data.audio imports
     # it lazily to decode non-WAV custom voice samples (mp3/ogg/flac). Do not
@@ -67,3 +70,4 @@ exclude = ["__pycache__", ".git", ".venv"]
 [tool.ruff.lint]
 select = ["E", "F", "B"]
 ignore = ["E501"]
+
